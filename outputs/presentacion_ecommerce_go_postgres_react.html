@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Presentacion - E-commerce Go PostgreSQL React</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --paper: #ffffff;
+      --ink: #17202a;
+      --muted: #667085;
+      --line: #d8dee9;
+      --green: #1f7a6d;
+      --green-soft: #e6f6ef;
+      --blue: #2b6cb0;
+      --blue-soft: #e5f0ff;
+      --orange: #cd6f20;
+      --orange-soft: #fff1e0;
+      --code: #1c2530;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #e9edf3;
+      color: var(--ink);
+    }
+
+    .deck {
+      display: grid;
+      gap: 28px;
+      padding: 28px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .slide {
+      position: relative;
+      min-height: 720px;
+      padding: 54px 64px;
+      overflow: hidden;
+      border-radius: 18px;
+      background: var(--bg);
+      box-shadow: 0 24px 70px rgba(16, 24, 40, 0.18);
+      page-break-after: always;
+    }
+
+    .slide::after {
+      content: attr(data-slide);
+      position: absolute;
+      right: 34px;
+      bottom: 24px;
+      color: #98a2b3;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { font-size: 58px; line-height: 1.02; margin-bottom: 18px; letter-spacing: 0; }
+    h2 { font-size: 42px; margin-bottom: 26px; letter-spacing: 0; }
+    h3 { font-size: 22px; margin-bottom: 10px; }
+    p, li { font-size: 22px; line-height: 1.45; color: var(--muted); }
+    ul { margin: 0; padding-left: 26px; }
+    li { margin-bottom: 10px; }
+
+    .eyebrow {
+      color: var(--green);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 15px;
+      margin-bottom: 14px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+
+    .card {
+      padding: 24px;
+      min-height: 150px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--paper);
+      box-shadow: 0 14px 36px rgba(16, 24, 40, 0.07);
+    }
+
+    .card h3 { color: var(--ink); }
+    .card p { font-size: 18px; margin-bottom: 0; }
+    .accent-green { border-left: 8px solid var(--green); }
+    .accent-blue { border-left: 8px solid var(--blue); }
+    .accent-orange { border-left: 8px solid var(--orange); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .code {
+      padding: 22px;
+      border-radius: 14px;
+      background: var(--code);
+      color: #eaf3ff;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 17px;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      box-shadow: 0 18px 45px rgba(16, 24, 40, 0.18);
+    }
+
+    .code-title {
+      display: block;
+      margin-bottom: 12px;
+      color: #91d5c7;
+      font-family: Inter, sans-serif;
+      font-size: 14px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .diagram {
+      display: grid;
+      gap: 18px;
+      align-items: center;
+      margin-top: 12px;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: 1fr 52px 1fr 52px 1fr;
+      gap: 0;
+      align-items: center;
+    }
+
+    .arrow {
+      color: var(--green);
+      font-size: 40px;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .visual {
+      width: 100%;
+      min-height: 260px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(135deg, #ffffff 0%, #edf7f4 100%);
+    }
+
+    .mini-window {
+      width: 86%;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 22px 48px rgba(16,24,40,.18);
+      border: 1px solid var(--line);
+    }
+
+    .mini-top { height: 34px; background: #17202a; display: flex; gap: 8px; align-items: center; padding-left: 14px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: #ff6b6b; }
+    .dot:nth-child(2) { background: #ffd166; }
+    .dot:nth-child(3) { background: #4ecdc4; }
+    .mini-body { padding: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .product-mini { height: 82px; border-radius: 12px; background: var(--blue-soft); padding: 14px; }
+    .product-mini:nth-child(2) { background: var(--green-soft); }
+    .product-mini:nth-child(3) { background: var(--orange-soft); }
+    .product-mini:nth-child(4) { background: #eef2f6; }
+    .bar { height: 10px; border-radius: 99px; background: rgba(23,32,42,.18); margin-bottom: 10px; }
+    .bar.short { width: 56%; }
+
+    .db-table { background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+    .db-title { padding: 14px 16px; font-weight: 900; color: #fff; background: var(--green); }
+    .db-row { padding: 11px 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 16px; }
+
+    .note {
+      margin-top: 22px;
+      padding: 18px 20px;
+      border-radius: 12px;
+      background: var(--green-soft);
+      color: #17634f;
+      font-weight: 800;
+      font-size: 19px;
+    }
+
+    .footer-label {
+      position: absolute;
+      left: 64px;
+      bottom: 24px;
+      color: #98a2b3;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    @media print {
+      body { background: white; }
+      .deck { padding: 0; gap: 0; max-width: none; }
+      .slide { border-radius: 0; box-shadow: none; width: 100vw; min-height: 100vh; }
+    }
+  </style>
+</head>
+<body>
+  <main class="deck">
+    <section class="slide" data-slide="01">
+      <div class="eyebrow">Informe general del proyecto</div>
+      <div class="grid-2">
+        <div>
+          <h1>E-commerce con Go, PostgreSQL y React</h1>
+          <p>Sistema web para visualizar productos, gestionar un carrito, registrar clientes y crear pedidos conectando frontend, backend y base de datos.</p>
+          <span class="pill">NovaShop</span>
+        </div>
+        <div class="visual">
+          <div class="mini-window">
+            <div class="mini-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+            <div class="mini-body">
+              <div class="product-mini"><div class="bar"></div><div class="bar short"></div></div>
+              <div class="product-mini"><div class="bar"></div><div class="bar short"></div></div>
+              <div class="product-mini"><div class="bar"></div><div class="bar short"></div></div>
+              <div class="product-mini"><div class="bar"></div><div class="bar short"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-label">Go + PostgreSQL + React</div>
+    </section>
+
+    <section class="slide" data-slide="02">
+      <h2>Objetivo del sistema</h2>
+      <div class="grid-3">
+        <div class="card accent-blue"><h3>Visualizar productos</h3><p>El usuario puede ver el catalogo disponible desde la base de datos.</p></div>
+        <div class="card accent-green"><h3>Gestionar carrito</h3><p>Puede agregar productos, aumentar cantidades y calcular el total.</p></div>
+        <div class="card accent-orange"><h3>Crear pedido</h3><p>El sistema registra el cliente, guarda el pedido y actualiza el stock.</p></div>
+      </div>
+      <div class="note">Resultado: una aplicacion completa donde React consume una API REST en Go y Go guarda la informacion en PostgreSQL.</div>
+    </section>
+
+    <section class="slide" data-slide="03">
+      <h2>Arquitectura general</h2>
+      <div class="flow">
+        <div class="card accent-blue"><h3>Frontend React</h3><p>Catalogo, carrito y formulario de compra.</p></div>
+        <div class="arrow">→</div>
+        <div class="card accent-green"><h3>Backend Go</h3><p>API REST, validaciones, servicios y repositorios.</p></div>
+        <div class="arrow">→</div>
+        <div class="card accent-orange"><h3>PostgreSQL</h3><p>Productos, clientes, pedidos y detalles.</p></div>
+      </div>
+      <div class="code" style="margin-top:34px"><span class="code-title">Endpoints principales</span>GET /api/products
+POST /api/customers
+POST /api/orders</div>
+    </section>
+
+    <section class="slide" data-slide="04">
+      <h2>Estructura del backend</h2>
+      <div class="grid-2">
+        <div class="code"><span class="code-title">Carpetas</span>backend/
+  cmd/api/main.go
+  internal/config/
+  internal/database/
+  internal/model/
+  internal/repository/
+  internal/service/
+  internal/handler/
+  internal/router/
+  migrations/</div>
+        <div class="diagram">
+          <div class="card accent-blue"><h3>Handler</h3><p>Recibe solicitudes HTTP y responde en JSON.</p></div>
+          <div class="card accent-green"><h3>Service</h3><p>Contiene reglas del negocio y validaciones.</p></div>
+          <div class="card accent-orange"><h3>Repository</h3><p>Ejecuta consultas SQL hacia PostgreSQL.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="05">
+      <h2>Encapsulamiento</h2>
+      <p>El encapsulamiento consiste en ocultar detalles internos y permitir el acceso solo mediante metodos definidos. En Go, los nombres en minuscula no se exportan fuera del paquete.</p>
+      <div class="grid-2">
+        <div class="code"><span class="code-title">Ejemplo real</span>type ProductService struct {
+    store ProductStore
+}
+
+func NewProductService(store ProductStore) *ProductService {
+    return &ProductService{store: store}
+}</div>
+        <div class="card accent-green"><h3>Aplicacion en el proyecto</h3><ul><li>El campo <b>store</b> queda protegido dentro del servicio.</li><li>El handler no manipula directamente la base de datos.</li><li>Se accede mediante metodos como <b>Create</b>, <b>List</b> y <b>GetByID</b>.</li></ul></div>
+      </div>
+      <div class="note">Idea clave: cada capa oculta su funcionamiento interno y expone solo lo necesario.</div>
+    </section>
+
+    <section class="slide" data-slide="06">
+      <h2>Interfaces</h2>
+      <div class="grid-2">
+        <div class="code"><span class="code-title">ProductStore</span>type ProductStore interface {
+    Create(ctx context.Context, product model.CreateProductRequest) (model.Product, error)
+    FindAll(ctx context.Context) ([]model.Product, error)
+    FindByID(ctx context.Context, id int64) (model.Product, error)
+    DecreaseStock(ctx context.Context, productID int64, quantity int) error
+}</div>
+        <div>
+          <div class="card accent-blue"><h3>¿Para que sirve?</h3><p>El servicio no depende directamente de PostgreSQL, solo de una interfaz.</p></div>
+          <br>
+          <div class="card accent-green"><h3>Beneficio</h3><p>El codigo queda mas flexible, ordenado y facil de mantener.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="07">
+      <h2>Manejo de errores</h2>
+      <div class="grid-2">
+        <div class="code"><span class="code-title">Errores personalizados</span>var (
+    ErrInvalidInput = errors.New("datos invalidos")
+    ErrNotFound     = errors.New("recurso no encontrado")
+    ErrNoStock      = errors.New("stock insuficiente")
+)</div>
+        <div class="code"><span class="code-title">Respuesta HTTP</span>case errors.Is(err, service.ErrNoStock):
+    status = http.StatusConflict
+    message = "stock insuficiente para completar el pedido"</div>
+      </div>
+      <div class="grid-3" style="margin-top:30px">
+        <div class="card accent-orange"><h3>Datos invalidos</h3><p>Devuelve error 400.</p></div>
+        <div class="card accent-blue"><h3>No encontrado</h3><p>Devuelve error 404.</p></div>
+        <div class="card accent-green"><h3>Sin stock</h3><p>Devuelve error 409.</p></div>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="08">
+      <h2>Flujo de creacion de pedido</h2>
+      <div class="grid-4">
+        <div class="card accent-blue"><h3>1. Cliente</h3><p>Completa sus datos en el formulario.</p></div>
+        <div class="card accent-green"><h3>2. Carrito</h3><p>Selecciona productos y cantidades.</p></div>
+        <div class="card accent-orange"><h3>3. Backend</h3><p>Valida datos, producto y stock.</p></div>
+        <div class="card accent-blue"><h3>4. Base de datos</h3><p>Guarda pedido y descuenta stock.</p></div>
+      </div>
+      <div class="code" style="margin-top:34px"><span class="code-title">Comentario importante en el codigo</span>// La orden se calcula desde los productos reales de la base de datos.
+// Asi evitamos confiar en precios enviados por el cliente desde el frontend.</div>
+    </section>
+
+    <section class="slide" data-slide="09">
+      <h2>Base de datos PostgreSQL</h2>
+      <div class="grid-4">
+        <div class="db-table"><div class="db-title">products</div><div class="db-row">id</div><div class="db-row">name</div><div class="db-row">price</div><div class="db-row">stock</div></div>
+        <div class="db-table"><div class="db-title" style="background:var(--blue)">customers</div><div class="db-row">id</div><div class="db-row">name</div><div class="db-row">email</div><div class="db-row">address</div></div>
+        <div class="db-table"><div class="db-title" style="background:var(--orange)">orders</div><div class="db-row">id</div><div class="db-row">customer_id</div><div class="db-row">status</div><div class="db-row">total</div></div>
+        <div class="db-table"><div class="db-title">order_items</div><div class="db-row">order_id</div><div class="db-row">product_id</div><div class="db-row">quantity</div><div class="db-row">subtotal</div></div>
+      </div>
+      <div class="note">La base separa productos, clientes, pedidos y detalles para mantener los datos ordenados y evitar duplicacion innecesaria.</div>
+    </section>
+
+    <section class="slide" data-slide="10">
+      <h2>Frontend en React + Vite</h2>
+      <div class="grid-2">
+        <div>
+          <div class="card accent-blue"><h3>ProductGrid</h3><p>Muestra los productos del catalogo.</p></div><br>
+          <div class="card accent-green"><h3>CartPanel</h3><p>Gestiona carrito y formulario.</p></div><br>
+          <div class="card accent-orange"><h3>App.jsx</h3><p>Coordina estado, carrito y pedidos.</p></div>
+        </div>
+        <div class="code"><span class="code-title">Conexion con backend</span>const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080/api'
+
+export function getProducts() {
+  return request('/products')
+}</div>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="11">
+      <h2>Cumplimiento de requisitos</h2>
+      <div class="diagram">
+        <div class="card accent-green"><h3>Encapsulamiento</h3><p>Campos como store y db quedan protegidos dentro de sus paquetes.</p></div>
+        <div class="card accent-blue"><h3>Interfaces</h3><p>ProductStore, CustomerStore y OrderStore separan servicios de repositorios.</p></div>
+        <div class="card accent-orange"><h3>Manejo de errores</h3><p>Errores personalizados se traducen a respuestas HTTP claras.</p></div>
+        <div class="card accent-green"><h3>Comentarios</h3><p>La creacion de pedidos explica por que se calcula desde la base de datos.</p></div>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="12">
+      <h2>Conclusion</h2>
+      <div class="grid-2">
+        <div>
+          <p>El proyecto demuestra una aplicacion E-commerce completa, conectando frontend, backend y base de datos.</p>
+          <p>La organizacion por capas permite explicar claramente donde se aplican encapsulamiento, interfaces, manejo de errores y comentarios.</p>
+          <p>El resultado es funcional, profesional y adecuado para una presentacion academica.</p>
+        </div>
+        <div class="card accent-green"><h3>Resumen final</h3><ul><li>React muestra la tienda.</li><li>Go procesa la logica.</li><li>PostgreSQL almacena datos.</li><li>La API conecta todo.</li></ul></div>
+      </div>
+      <div class="footer-label">NovaShop</div>
+    </section>
+  </main>
+</body>
+</html>
